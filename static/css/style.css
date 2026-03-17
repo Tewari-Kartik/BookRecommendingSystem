@@ -1,7 +1,5 @@
-/* ===== FONTS ===== */
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
 
-/* ===== GLOBAL ===== */
 * {
     margin: 0;
     padding: 0;
@@ -15,7 +13,6 @@ body {
     overflow-x: hidden;
 }
 
-/* ===== ANIMATED BACKGROUND ===== */
 body::before {
     content: "";
     position: fixed;
@@ -32,7 +29,6 @@ body::before {
     100% { transform: translate(-80px,-80px); }
 }
 
-/* ===== NAVBAR ===== */
 .custom-navbar {
     background: rgba(0,0,0,0.4);
     backdrop-filter: blur(20px);
@@ -47,7 +43,6 @@ body::before {
     -webkit-text-fill-color: transparent;
 }
 
-/* ===== TITLE ===== */
 .main-title {
     text-align: center;
     margin-top: 50px;
@@ -64,7 +59,6 @@ body::before {
     to { text-shadow: 0 0 30px #00ffff; }
 }
 
-/* ===== SEARCH ===== */
 .search-wrapper {
     display: flex;
     justify-content: center;
@@ -89,7 +83,6 @@ body::before {
     box-shadow: 0 0 40px rgba(255,65,108,0.6), 0 0 60px rgba(0,255,255,0.4);
 }
 
-/* INPUT */
 .search-input {
     flex: 1;
     background: transparent;
@@ -100,7 +93,6 @@ body::before {
     outline: none;
 }
 
-/* BUTTON */
 .search-btn {
     background: linear-gradient(135deg, #ff416c, #ff4b2b);
     border: none;
@@ -115,7 +107,7 @@ body::before {
     box-shadow: 0 0 25px #ff416c;
 }
 
-/* ===== RESULT TITLE ===== */
+
 .result-title {
     text-align: center;
     margin-top: 50px;
@@ -126,7 +118,6 @@ body::before {
     -webkit-text-fill-color: transparent;
 }
 
-/* ===== BOOK CARDS ===== */
 .book-card {
     position: relative;
     background: rgba(255,255,255,0.06);
