@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommend Books</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Select2 -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+<nav class="navbar custom-navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand">📚 BookVerse</a>
+        <ul class="nav navbar-nav">
+            <li><a href="/">Home</a></li>
+            <li class="active"><a href="/recommend">Recommend</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h1 class="main-title">🔍 Find Your Next Book</h1>
+
+    <!-- 🔥 SEARCH UI -->
+    <div class="search-wrapper">
+        <form action="/recommend_books" method="post">
+
+            <div class="search-container">
+
+                <select name="user_input" class="search-input" required>
+                    <option value="">Search a book...</option>
+                    {% for book in book_list %}
+                        <option value="{{ book }}">{{ book }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="search-btn">
+                    🔍 Recommend
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+
+    {% if error %}
+        <p class="error-msg">{{ error }}</p>
+    {% endif %}
+
+    {% if data %}
+        <h2 class="result-title">✨ Recommended For You</h2>
+    {% endif %}
+
+    <div class="row">
+        {% if data %}
+            {% for i in data %}
+                <div class="col-md-3">
+                    <div class="book-card">
+                        <img src="{{ i[2] }}" class="book-img">
+                        <div class="book-info">
+                            <h4>{{ i[0] }}</h4>
+                            <p>✍️ {{ i[1] }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    // Select2 dropdown
+    $(document).ready(function() {
+        $('.search-input').select2({
+            placeholder: "Search for a book...",
+            allowClear: true
+        });
+    });
+
+    // 3D tilt effect
+    document.querySelectorAll(".book-card").forEach(card => {
+        card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const rotateX = -(y - rect.height / 2) / 12;
+            const rotateY = (x - rect.width / 2) / 12;
+
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.style.transform = "rotateX(0) rotateY(0) scale(1)";
+        });
+    });
+
+    // Mouse glow
+    document.addEventListener("mousemove", e => {
+        let cursor = document.querySelector(".glow-cursor");
+        if (!cursor) {
+            cursor = document.createElement("div");
+            cursor.classList.add("glow-cursor");
+            document.body.appendChild(cursor);
+        }
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+    });
+</script>
+
+</body>
+</html>
